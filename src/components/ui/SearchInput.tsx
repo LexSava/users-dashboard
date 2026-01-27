@@ -12,7 +12,7 @@ export default function SearchInput({
   placeholder = "Search by name...",
 }: SearchInputProps) {
   return (
-    <div className="w-full max-w-md relative">
+    <div className="w-full relative">
       <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-text-secondary" />
       <input
         type="text"

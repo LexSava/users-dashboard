@@ -23,7 +23,7 @@ export default function UsersPage() {
   return (
     <Container>
       <header className="mb-8">
-        <div className="flex items-center gap-4 mb-8">
+        <div className="flex flex-col md:flex-row items-center gap-4 mb-8">
           <PurpleButton href="/" icon={ArrowLeft}>
             Back to Home
           </PurpleButton>

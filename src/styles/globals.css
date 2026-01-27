@@ -22,6 +22,9 @@
   --color-text-secondary: #cbd5e1;
   --color-accent-purple: #8b5cf6;
   --color-accent-purple-hover: #7c3aed;
+
+  /* Container */
+  --container-max-width: 1400px;
 }
 
 body {

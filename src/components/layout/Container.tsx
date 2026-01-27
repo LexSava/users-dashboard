@@ -1,0 +1,14 @@
+interface ContainerProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export default function Container({ children, className = "" }: ContainerProps) {
+  return (
+    <div
+      className={`min-h-screen bg-bg-primary max-w-360 mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24 ${className}`}
+    >
+      {children}
+    </div>
+  );
+}

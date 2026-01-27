@@ -18,7 +18,8 @@ export default function PurpleButton({
   children,
   className = "",
 }: PurpleButtonProps) {
-  const baseClasses = "inline-flex items-center gap-2 px-4 py-2 rounded-lg font-nunito transition-colors";
+  const baseClasses =
+    "inline-flex items-center gap-2 px-4 py-2 rounded-lg font-nunito transition-colors";
   const style = {
     backgroundColor: "var(--color-accent-purple)",
     color: "var(--color-text-primary)",

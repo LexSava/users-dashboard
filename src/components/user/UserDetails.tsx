@@ -1,5 +1,3 @@
-"use client";
-
 import { Mail, Phone, MapPin, Globe } from "lucide-react";
 import type { User } from "@/types/user";
 import DetailField from "@/components/fields/DetailField";
@@ -16,17 +14,11 @@ export default function UserDetails({ user }: UserDetailsProps) {
   return (
     <div className="max-w-2xl mx-auto">
       <BackLink href="/users" label="Back to Users" />
-      <div
-        className="rounded-lg p-8"
-        style={{
-          backgroundColor: "var(--color-bg-secondary)",
-          border: "1px solid var(--color-bg-secondary)",
-        }}
-      >
-        <h1 className="text-3xl sm:text-4xl font-bold mb-8 font-nunito" style={{ color: "var(--color-text-primary)" }}>
+      <div className="rounded-lg p-8 bg-bg-secondary border border-bg-secondary">
+        <h1 className="text-3xl sm:text-4xl font-bold mb-8 font-nunito text-text-primary">
           {user.name}
         </h1>
-        
+
         <div className="space-y-6">
           <DetailField icon={Mail} label="Email" value={user.email} />
           <DetailField icon={Phone} label="Phone" value={user.phone} />

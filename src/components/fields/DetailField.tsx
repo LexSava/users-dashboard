@@ -1,5 +1,3 @@
-"use client";
-
 import { LucideIcon } from "lucide-react";
 import Link from "next/link";
 
@@ -24,36 +22,19 @@ export default function DetailField({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-nunito transition-colors"
-        style={{ color: "var(--color-accent-purple)" }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.color = "var(--color-accent-purple-hover)";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.color = "var(--color-accent-purple)";
-        }}
+        className="font-nunito transition-colors text-accent-purple hover:text-accent-purple-hover"
       >
         {value}
       </Link>
     ) : (
-      <p className="font-nunito" style={{ color: "var(--color-text-primary)" }}>
-        {value}
-      </p>
+      <p className="font-nunito text-text-primary">{value}</p>
     );
 
   return (
     <div>
       <div className="flex items-center gap-2 mb-2">
-        <Icon
-          className="w-5 h-5"
-          style={{ color: "var(--color-accent-purple)" }}
-        />
-        <h2
-          className="text-sm font-semibold uppercase font-nunito"
-          style={{ color: "var(--color-text-secondary)" }}
-        >
-          {label}
-        </h2>
+        <Icon className="w-5 h-5 text-accent-purple" />
+        <h2 className="text-sm font-semibold uppercase font-nunito text-text-secondary">{label}</h2>
       </div>
       {content}
     </div>

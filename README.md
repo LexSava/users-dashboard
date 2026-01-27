@@ -1,6 +1,11 @@
 # Users Dashboard
 
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://user-dashboard-space.vercel.app/)
+[![Deployed on Vercel](https://img.shields.io/badge/deployed%20on-Vercel-black)](https://vercel.com)
+
 A modern, responsive web application for browsing and managing user information. Built with Next.js and TypeScript, featuring real-time search, detailed user profiles, and a clean, intuitive interface.
+
+**Live Demo:** [https://user-dashboard-space.vercel.app/](https://user-dashboard-space.vercel.app/)
 
 ## Features
 
@@ -123,21 +128,6 @@ npm run dev
 | `pre-commit`    | `npm run pre-commit`    | Run lint-staged (used by Husky)                                 |
 | `prepare`       | `npm run prepare`       | Set up Husky git hooks (runs automatically after `npm install`) |
 
-## Environment Variables
-
-This project currently uses hardcoded API endpoints. To customize the API URL, you can create a `.env.local` file:
-
-```bash
-# API Configuration
-NEXT_PUBLIC_API_URL=https://jsonplaceholder.typicode.com/users
-```
-
-| Variable              | Default                                      | Description                |
-| --------------------- | -------------------------------------------- | -------------------------- |
-| `NEXT_PUBLIC_API_URL` | `https://jsonplaceholder.typicode.com/users` | Base URL for the users API |
-
-> **Note:** Currently, the API URL is defined in `src/lib/api/users.ts`. To use environment variables, update the API file to read from `process.env.NEXT_PUBLIC_API_URL`.
-
 ## Testing
 
 This project uses Jest and React Testing Library for unit testing.
@@ -215,6 +205,28 @@ Pull requests cannot be merged if any of the following checks fail:
 - Production build
 
 The workflow configuration is located at `.github/workflows/ci.yml`.
+
+## Deployment
+
+This project is automatically deployed to [Vercel](https://vercel.com) when changes are merged to the `main` branch.
+
+### Live URL
+
+The production application is available at:
+
+**[https://user-dashboard-space.vercel.app/](https://user-dashboard-space.vercel.app/)**
+
+### Deployment Process
+
+1. Create a pull request to the `main` branch
+2. GitHub Actions runs CI checks (lint, test, build)
+3. Once all checks pass and the PR is approved, merge to `main`
+4. Vercel automatically detects the push and triggers a new deployment
+5. The updated application is live within minutes
+
+### Preview Deployments
+
+Vercel also creates preview deployments for every pull request, allowing you to test changes before merging to production.
 
 ## Pre-commit Hooks
 

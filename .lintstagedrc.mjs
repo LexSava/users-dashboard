@@ -11,7 +11,9 @@ const buildTestCommand = (filenames) => {
   return `jest --findRelatedTests --passWithNoTests ${testFiles.map((f) => `"${path.relative(process.cwd(), f)}"`).join(" ")}`;
 };
 
-export default {
+const lintStagedConfig = {
   "*.{js,jsx,ts,tsx}": [buildEslintCommand, buildTestCommand],
   "*.{js,jsx,ts,tsx,json,css,md}": ["prettier --write"],
 };
+
+export default lintStagedConfig;

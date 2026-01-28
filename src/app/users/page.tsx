@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useUsersData } from "@/hooks/useUsersData";
+import { filterUsers } from "@/lib/services/userFilterService";
 import SearchInput from "@/components/ui/SearchInput";
 import UserList from "@/components/user/UserList";
 import PurpleButton from "@/components/ui/PurpleButton";
@@ -12,13 +13,7 @@ export default function UsersPage() {
   const { users } = useUsersData();
   const [searchQuery, setSearchQuery] = useState("");
 
-  const filteredUsers = useMemo(() => {
-    if (!searchQuery.trim()) {
-      return users;
-    }
-    const query = searchQuery.toLowerCase();
-    return users.filter((user) => user.name.toLowerCase().includes(query));
-  }, [users, searchQuery]);
+  const filteredUsers = useMemo(() => filterUsers(users, searchQuery), [users, searchQuery]);
 
   return (
     <Container>
